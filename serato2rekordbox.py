@@ -24,6 +24,7 @@ from collections import OrderedDict
 import extract_mp3
 import extract_m4a
 import extract_wav
+import extract_flac
 
 import urllib.request
 import ssl
@@ -323,6 +324,9 @@ for full_system_path in tqdm(all_track_paths_from_crates, desc="⚙️ (2/4) Pro
 
         elif file_extension == '.wav':
             extracted_data = extract_wav.extract_metadata(full_system_path)
+            
+        elif file_extension == '.flac':
+            extracted_data = extract_flac.extract_metadata(full_system_path)
 
         else:
             unsuccessfulConversions.append({'type': 'unsupported_format', 'path': full_system_path, 'error': f"Unsupported format: {file_extension}"})

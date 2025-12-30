@@ -36,9 +36,15 @@ def parse_serato_hot_cues(base64_data):
     try:
         data = base64.b64decode(clean_data)
         logging.debug(f"Decoded hot cue data length: {len(data)} bytes.")
-    except Exception as e:
-        logging.error(f"Base64 decode error for hot cue data: {e}")
-        return []
+    except Exception:
+        try:
+            # Attempt to decode after removing padding characters and cutting until multiple of 4
+            clean_data_unpadded = clean_data.replace(b'=', b'')
+            cut_off_data = clean_data_unpadded[:(len(clean_data_unpadded) // 4) * 4]
+            data = base64.b64decode(cut_off_data)
+        except Exception as e:
+            logging.error(f"Base64 decode error for hot cue data: {e}")
+            return []
 
     index = 0
     hot_cues = []
